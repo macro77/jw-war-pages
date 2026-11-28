@@ -6,7 +6,7 @@ const land=new Path2D('M25 55 L100 28 220 38 280 80 235 150 215 185 180 160 130 
 function frame(now){let dt=Math.min(.05,(now-last)/1000||0);last=now;if(running&&!paused){let old=t;t+=dt;if(Math.floor(t/8)>Math.floor(old/8)){N.forEach(n=>n.cash+=40);for(let j=0;j<N.length;j++)if(atWar(j,me()))spawn(j,available()[Math.floor(Math.random()*available().length)])}if(mode===11&&Math.floor(t/15)>Math.floor(old/15)){let e=N.map((n,i)=>i).filter(i=>N[i].group!==N[me()].group&&!treaties.has(key(i,me()))&&!atWar(i,me()));if(e.length){let j=e[Math.floor(Math.random()*e.length)];wars.add(key(j,me()));spawn(j,available()[Math.floor(Math.random()*available().length)]);$('msg').textContent=N[j].name+'의 자동 공격!'}}let pressure=N.map(()=>({}));
 for(let u of U){
  const owner=N[u.i];if(!owner)continue;
- const foes=N.map((n,i)=>i).filter(i=>i!==u.i&&atWar(u.i,i)&&(!n.parts||!Object.hasOwn(n.parts,u.i)));
+ const foes=N.map((n,i)=>i).filter(i=>i!==u.i&&atWar(u.i,i)&&(!N[i].parts||!Object.hasOwn(N[i].parts,u.i)));
  const j=foes.length?foes.reduce((best,i)=>Math.hypot(N[i].x-u.x,N[i].y-u.y)<Math.hypot(N[best].x-u.x,N[best].y-u.y)?i:best,foes[0]):-1;
  const b=N[j<0?u.i:j],dx=b.x-u.x,dy=b.y-u.y,d=Math.hypot(dx,dy);
  if(d>3){let ang=Math.atan2(dy,dx)+Math.sin(t*.3+u.i)*.15;u.x+=Math.cos(ang)*dt*speeds[u.k];u.y+=Math.sin(ang)*dt*speeds[u.k]}
